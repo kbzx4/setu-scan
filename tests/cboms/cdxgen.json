@@ -1,0 +1,589 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.7",
+ "version": 1,
+ "metadata": {
+  "tools": {
+   "components": [
+    {
+     "name": "atom"
+    },
+    {
+     "name": "trustinspector",
+     "version": "4.6.0"
+    },
+    {
+     "name": "cdxgen",
+     "version": "13.11.0"
+    }
+   ]
+  },
+  "component": {
+   "type": "application",
+   "name": "demo"
+  }
+ },
+ "components": [
+  {
+   "name": "ec.pem",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/related-crypto-material/private-key/ec.pem",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "private-key",
+     "format": "PKCS8",
+     "algorithmRef": "crypto/algorithm/EC-P256@1.2.840.10045.2.1-P256",
+     "size": 256
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "ec.pem"
+     }
+    ]
+   }
+  },
+  {
+   "name": "server.key",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/related-crypto-material/private-key/server.key",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "private-key",
+     "format": "PKCS8",
+     "algorithmRef": "crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048",
+     "size": 2048
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "server.key"
+     }
+    ]
+   }
+  },
+  {
+   "name": "nginx.conf",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/protocol/tls-config/nginx.conf",
+   "cryptoProperties": {
+    "assetType": "protocol",
+    "protocolProperties": {
+     "type": "tls",
+     "version": "1.2",
+     "cipherSuites": [
+      {
+       "name": "ECDHE-RSA-AES128-GCM-SHA256",
+       "algorithms": [
+        "crypto/algorithm/AES-128-GCM@2.16.840.1.101.3.4.1.6",
+        "crypto/algorithm/SHA-256@2.16.840.1.101.3.4.2.1",
+        "crypto/algorithm/ECDH@1.3.132.1.12"
+       ]
+      }
+     ],
+     "relatedCryptographicAssets": [
+      {
+       "type": "algorithm",
+       "ref": "crypto/algorithm/AES-128-GCM@2.16.840.1.101.3.4.1.6"
+      },
+      {
+       "type": "algorithm",
+       "ref": "crypto/algorithm/SHA-256@2.16.840.1.101.3.4.2.1"
+      },
+      {
+       "type": "algorithm",
+       "ref": "crypto/algorithm/ECDH@1.3.132.1.12"
+      }
+     ]
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "nginx.conf",
+      "line": 3
+     },
+     {
+      "location": "nginx.conf",
+      "line": 4
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "cdx:crypto:sourceLocation",
+     "value": "nginx.conf:3"
+    },
+    {
+     "name": "cdx:crypto:tls:configuredVersions",
+     "value": "1.2,1.3"
+    }
+   ]
+  },
+  {
+   "name": "AES-128-GCM",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/AES-128-GCM@2.16.840.1.101.3.4.1.6",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "2.16.840.1.101.3.4.1.6",
+    "algorithmProperties": {
+     "primitive": "ae",
+     "algorithmFamily": "AES"
+    }
+   },
+   "properties": [
+    {
+     "name": "cdx:crypto:sourceLocation",
+     "value": "nginx.conf:3"
+    }
+   ]
+  },
+  {
+   "name": "SHA-256",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/SHA-256@2.16.840.1.101.3.4.2.1",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "2.16.840.1.101.3.4.2.1",
+    "algorithmProperties": {
+     "primitive": "hash",
+     "algorithmFamily": "SHA-2"
+    }
+   },
+   "properties": [
+    {
+     "name": "cdx:crypto:sourceLocation",
+     "value": "nginx.conf:3"
+    }
+   ]
+  },
+  {
+   "name": "ECDH",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/ECDH@1.3.132.1.12",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "1.3.132.1.12",
+    "algorithmProperties": {
+     "primitive": "key-agree",
+     "algorithmFamily": "ECDH"
+    }
+   },
+   "properties": [
+    {
+     "name": "cdx:crypto:sourceLocation",
+     "value": "nginx.conf:3"
+    }
+   ]
+  },
+  {
+   "name": "ECDSA-P256",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/EC-P256@1.2.840.10045.2.1-P256",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "1.2.840.10045.2.1",
+    "algorithmProperties": {
+     "algorithmFamily": "ECDSA",
+     "nistQuantumSecurityLevel": 0,
+     "classicalSecurityLevel": 128,
+     "ellipticCurve": "nist/P-256"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "ca-p256.crt"
+     },
+     {
+      "location": "ec.pem"
+     },
+     {
+      "location": "leaf-p256.crt"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ECDSA-P384",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/EC-P384@1.2.840.10045.2.1-P384",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "1.2.840.10045.2.1",
+    "algorithmProperties": {
+     "algorithmFamily": "ECDSA",
+     "nistQuantumSecurityLevel": 0,
+     "classicalSecurityLevel": 192,
+     "ellipticCurve": "nist/P-384"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "ca-p384.crt"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ECDSA-SHA256",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "1.2.840.10045.4.3.2",
+    "algorithmProperties": {
+     "algorithmFamily": "ECDSA",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "ca-p256.crt"
+     },
+     {
+      "location": "ca-p384.crt"
+     },
+     {
+      "location": "leaf-p256.crt"
+     }
+    ]
+   }
+  },
+  {
+   "name": "RSA-2048",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "1.2.840.113549.1.1.1",
+    "algorithmProperties": {
+     "parameterSetIdentifier": "2048",
+     "nistQuantumSecurityLevel": 0,
+     "classicalSecurityLevel": 112
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "leaf-rsa.crt"
+     },
+     {
+      "location": "pub.pem"
+     },
+     {
+      "location": "server.key"
+     }
+    ]
+   }
+  },
+  {
+   "name": "SHA256-RSA",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "1.2.840.113549.1.1.11",
+    "algorithmProperties": {
+     "algorithmFamily": "RSASSA-PKCS1",
+     "primitive": "signature",
+     "nistQuantumSecurityLevel": 0
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "leaf-rsa.crt"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leaf.example.in",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/leaf.example.in@sha256:d65091fa28081d98650eb33529fa86229c1217341d08f92e3ecc27a66584f459",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "algorithmProperties": {
+     "executionEnvironment": "unknown",
+     "implementationPlatform": "unknown"
+    },
+    "certificateProperties": {
+     "subjectName": "CN=leaf.example.in",
+     "issuerName": "CN=leaf.example.in",
+     "notValidBefore": "2026-01-23T03:40:04Z",
+     "notValidAfter": "2099-01-01T00:00:00Z",
+     "certificateFormat": "X.509",
+     "certificateFileExtension": "crt",
+     "relatedCryptographicAssets": [
+      {
+       "type": "publicKey",
+       "ref": "crypto/public-key/ECDSA-P256@spki-sha256:3f9909df55fe14b60af2dafc93a0bfd8bbe4986beee2146f98e9f01dc241b022"
+      },
+      {
+       "type": "algorithm",
+       "ref": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2"
+      }
+     ]
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "leaf-p256.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "cdx:crypto:certRole",
+     "value": "leaf"
+    }
+   ]
+  },
+  {
+   "name": "rsa.example.in",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/rsa.example.in@sha256:c9326ea619e751531fd659f94a95e35c5c743bee1a9d4cd788259b2eedb6b5be",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "algorithmProperties": {
+     "executionEnvironment": "unknown",
+     "implementationPlatform": "unknown"
+    },
+    "certificateProperties": {
+     "subjectName": "CN=rsa.example.in",
+     "issuerName": "CN=rsa.example.in",
+     "notValidBefore": "2026-01-23T03:40:04Z",
+     "notValidAfter": "2099-01-01T00:00:00Z",
+     "certificateFormat": "X.509",
+     "certificateFileExtension": "crt",
+     "relatedCryptographicAssets": [
+      {
+       "type": "publicKey",
+       "ref": "crypto/public-key/RSA-2048@spki-sha256:4365f9c66f0c2229fb0895b53001dfacf7e1f68949a3ce3bf2e18280357b0cc3"
+      },
+      {
+       "type": "algorithm",
+       "ref": "crypto/algorithm/SHA256-RSA@1.2.840.113549.1.1.11"
+      }
+     ]
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "leaf-rsa.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "cdx:crypto:certRole",
+     "value": "leaf"
+    }
+   ]
+  },
+  {
+   "name": "Test CA",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/Test%20CA@sha256:1627136319719f08a4cd1704cbe692a6929b2aeb21400bc147858885d18438dd",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "algorithmProperties": {
+     "executionEnvironment": "unknown",
+     "implementationPlatform": "unknown"
+    },
+    "certificateProperties": {
+     "subjectName": "CN=Test CA",
+     "issuerName": "CN=Test CA",
+     "notValidBefore": "2026-01-23T03:40:04Z",
+     "notValidAfter": "2099-01-01T00:00:00Z",
+     "certificateFormat": "X.509",
+     "certificateFileExtension": "crt",
+     "relatedCryptographicAssets": [
+      {
+       "type": "publicKey",
+       "ref": "crypto/public-key/ECDSA-P256@spki-sha256:3f9909df55fe14b60af2dafc93a0bfd8bbe4986beee2146f98e9f01dc241b022"
+      },
+      {
+       "type": "algorithm",
+       "ref": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2"
+      }
+     ],
+     "certificateExtensions": [
+      {
+       "commonExtensionName": "basicConstraints",
+       "commonExtensionValue": "CA:TRUE"
+      }
+     ]
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "ca-p256.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "cdx:crypto:certRole",
+     "value": "root"
+    }
+   ]
+  },
+  {
+   "name": "Test CA 384",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/certificate/Test%20CA%20384@sha256:d6180ace5f4166146db973bc68e92f220f03897571f828b493f050cef8c5b3b0",
+   "cryptoProperties": {
+    "assetType": "certificate",
+    "algorithmProperties": {
+     "executionEnvironment": "unknown",
+     "implementationPlatform": "unknown"
+    },
+    "certificateProperties": {
+     "subjectName": "CN=Test CA 384",
+     "issuerName": "CN=Test CA 384",
+     "notValidBefore": "2026-01-23T03:40:04Z",
+     "notValidAfter": "2099-01-01T00:00:00Z",
+     "certificateFormat": "X.509",
+     "certificateFileExtension": "crt",
+     "relatedCryptographicAssets": [
+      {
+       "type": "publicKey",
+       "ref": "crypto/public-key/ECDSA-P384@spki-sha256:a54846f58bbf220e10edcd0a466d74733e151ec59eff8be2af818665f367f1ea"
+      },
+      {
+       "type": "algorithm",
+       "ref": "crypto/algorithm/ECDSA-SHA256@1.2.840.10045.4.3.2"
+      }
+     ],
+     "certificateExtensions": [
+      {
+       "commonExtensionName": "basicConstraints",
+       "commonExtensionValue": "CA:TRUE"
+      }
+     ]
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "ca-p384.crt"
+     }
+    ]
+   },
+   "properties": [
+    {
+     "name": "cdx:crypto:certRole",
+     "value": "root"
+    }
+   ]
+  },
+  {
+   "name": "ECDSA-P256",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/public-key/ECDSA-P256@spki-sha256:3f9909df55fe14b60af2dafc93a0bfd8bbe4986beee2146f98e9f01dc241b022",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "public-key",
+     "size": 256,
+     "format": "SPKI",
+     "algorithmRef": "crypto/algorithm/EC-P256@1.2.840.10045.2.1-P256"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "ca-p256.crt"
+     },
+     {
+      "location": "leaf-p256.crt"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ECDSA-P384",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/public-key/ECDSA-P384@spki-sha256:a54846f58bbf220e10edcd0a466d74733e151ec59eff8be2af818665f367f1ea",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "public-key",
+     "size": 384,
+     "format": "SPKI",
+     "algorithmRef": "crypto/algorithm/EC-P384@1.2.840.10045.2.1-P384"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "ca-p384.crt"
+     }
+    ]
+   }
+  },
+  {
+   "name": "RSA-2048",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/public-key/RSA-2048@spki-sha256:4365f9c66f0c2229fb0895b53001dfacf7e1f68949a3ce3bf2e18280357b0cc3",
+   "cryptoProperties": {
+    "assetType": "related-crypto-material",
+    "relatedCryptoMaterialProperties": {
+     "type": "public-key",
+     "size": 2048,
+     "format": "SPKI",
+     "algorithmRef": "crypto/algorithm/RSA-2048@1.2.840.113549.1.1.1-2048"
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "leaf-rsa.crt"
+     },
+     {
+      "location": "pub.pem"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ECDSA",
+   "type": "cryptographic-asset",
+   "bom-ref": "crypto/algorithm/EC@1.2.840.10045.2.1",
+   "cryptoProperties": {
+    "assetType": "algorithm",
+    "oid": "1.2.840.10045.2.1",
+    "algorithmProperties": {
+     "algorithmFamily": "ECDSA",
+     "cryptoFunctions": [
+      "sign"
+     ]
+    }
+   },
+   "evidence": {
+    "occurrences": [
+     {
+      "location": "gen.py",
+      "additionalContext": "cryptoFunction=sign",
+      "line": 5,
+      "symbol": "<module>"
+     }
+    ]
+   }
+  }
+ ],
+ "dependencies": []
+}

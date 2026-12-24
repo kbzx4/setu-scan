@@ -1,0 +1,596 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:cc6b6bc2-bc3d-42c9-9b3e-20c84ae275fc",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-23T23:49:19+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "setu-scan",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "scan-target",
+      "name": "tests\\samples"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/cdf1c36734fab68f",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 18,
+            "symbol": "hashlib.md5"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "CRITICAL"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2027 - Dec 2028"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "MD5 is a broken hash"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Replace MD5 with SHA-256 or SHA-384 (for passwords, use Argon2id or scrypt)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/c5d5fb216d229805",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 22,
+            "symbol": "hashlib.new"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "CRITICAL"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2027 - Dec 2028"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "SHA-1 is a broken hash"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Replace SHA-1 with SHA-256 or SHA-384 (for passwords, use Argon2id or scrypt)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/55a10d2f6c8a7edb",
+      "name": "AES-128-ECB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "128",
+          "mode": "ecb",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 26,
+            "symbol": "Crypto.Cipher.AES.new"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "CRITICAL"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2027 - Dec 2028"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "ECB mode leaks plaintext patterns"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Replace ECB with AES-256-GCM and a unique nonce per message"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/3aabf3bd1d905a21",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 35,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.padding.OAEP"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "CRITICAL"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2027 - Dec 2028"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "RSA encryption protects data that can be harvested now"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Replace public-key encryption with ML-KEM plus AES-256-GCM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/45434ed9c14d38da",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 52,
+            "symbol": "ssl.PROTOCOL_TLSv1_2"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "CRITICAL"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2027 - Dec 2028"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "TLS 1.2 is older than TLS 1.3 and cannot negotiate ML-KEM"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Enable TLS 1.3 with X25519MLKEM768 and retire older protocol versions"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/e093629777e43b93",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "2048",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 31,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "HIGH"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2029"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "RSA is broken by Shor's algorithm"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Replace with ML-KEM for key establishment or ML-DSA for signatures, using hybrids in transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eb848a668881949d",
+      "name": "ECC (secp256r1)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "unknown",
+          "curve": "secp256r1",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 40,
+            "symbol": "cryptography.hazmat.primitives.asymmetric.ec.generate_private_key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "HIGH"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2029"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "ECC is broken by Shor's algorithm"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Replace with ML-KEM for key establishment or ML-DSA for signatures, using hybrids in transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/f23f6a9b95cb8550",
+      "name": "ECDSA (secp256r1)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "curve": "secp256r1",
+          "cryptoFunctions": [
+            "keygen"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 44,
+            "symbol": "ecdsa.SigningKey.generate"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "HIGH"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2029"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "ECDSA is broken by Shor's algorithm"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Replace with ML-KEM for key establishment or ML-DSA for signatures, using hybrids in transition"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ca17af9691c7cafd",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 48,
+            "symbol": "jwt.encode"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "HIGH"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "Dec 2029"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "RSA is broken by Shor's algorithm"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "Plan migration of signatures to ML-DSA (FIPS 204), behind a crypto-agile interface"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/91432b07f2bff516",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 35,
+            "symbol": "cryptography.hazmat.primitives.hashes.SHA256"
+          },
+          {
+            "location": "vulnerable_app.py",
+            "line": 48,
+            "symbol": "jwt.encode"
+          },
+          {
+            "location": "vulnerable_app.py",
+            "line": 61,
+            "symbol": "hashlib.sha256"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "COMPLIANT"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "None"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "Quantum-resistant hash"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "None"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/97dcd3ba8a713c69",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "256",
+          "mode": "gcm",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 57,
+            "symbol": "cryptography.hazmat.primitives.ciphers.aead.AESGCM"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "setu-scan:severity",
+          "value": "COMPLIANT"
+        },
+        {
+          "name": "setu-scan:deadline",
+          "value": "None"
+        },
+        {
+          "name": "setu-scan:reason",
+          "value": "256-bit authenticated encryption"
+        },
+        {
+          "name": "setu-scan:remediation",
+          "value": "None"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "library/cryptography",
+      "name": "cryptography",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 9
+          },
+          {
+            "location": "vulnerable_app.py",
+            "line": 10
+          },
+          {
+            "location": "vulnerable_app.py",
+            "line": 11
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library/ecdsa",
+      "name": "ecdsa",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 12
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library/hashlib",
+      "name": "hashlib",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library/jwt",
+      "name": "jwt",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 7
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library/pycryptodome",
+      "name": "pycryptodome",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 8
+          }
+        ]
+      }
+    },
+    {
+      "type": "library",
+      "bom-ref": "library/ssl",
+      "name": "ssl",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "vulnerable_app.py",
+            "line": 5
+          }
+        ]
+      }
+    }
+  ],
+  "dependencies": []
+}
